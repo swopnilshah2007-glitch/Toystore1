@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - Toy Store</title>
+    <style>
+        body { background: #f7f1e3; font-family: Arial; margin: 0; }
+        header { background: #d9c9a3; padding: 20px; text-align: center; }
+        nav a { margin: 15px; text-decoration: none; color: black; font-weight: bold; }
+        .container { padding: 25px; }
+
+        input, textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background: #c2a878;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Contact Us</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Send us a message</h2>
+
+    <!-- This uses mailto since no PHP/server -->
+    <form action="mailto:swopnilshah2007@gmail.com" method="POST" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required><br>
+        <textarea name="message" placeholder="Your Query" required></textarea><br>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+</body>
+</html>

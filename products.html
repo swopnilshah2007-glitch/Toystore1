@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toy Store - Products</title>
+  <style>
+    body {
+      background: #f7f1e3;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #d9c9a3;
+      padding: 20px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: black;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      align-items: flex-start;
+    }
+    .item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      width: 220px;
+      box-shadow: 0 0 10px #ccc;
+      text-align: center;
+      flex: 1 1 220px;
+      min-width: 220px;
+    }
+    .item img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    .item h3, .item p {
+      margin: 5px 0;
+    }
+    .item input[type=number] {
+      width: 50px;
+      margin-top: 5px;
+    }
+    .cart {
+      background: #fff5e6;
+      padding: 20px;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    .cart h3 {
+      margin-top: 0;
+    }
+    .cart table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cart table th, .cart table td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    .checkout {
+      margin-top: 20px;
+    }
+    .checkout label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    .checkout select, .checkout input[type=text] {
+      padding: 5px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .checkout button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #d9c9a3;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Our Products</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<h2>🧸 Soft Toys</h2>
+<div class="products" id="product-list">
+  <div class="item">
+    <img src="Photos/teddy.jpg" alt="Teddy Bear">
+    <h3>Teddy Bear</h3>
+    <p>Price: Rs 1200</p>
+    <label>Qty: <input type="number" id="qty0" value="1" min="1"></label>
+    <button onclick="addToCart(0, 'Teddy Bear', 1200)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/rabbit.webp" alt="Plush Rabbit">
+    <h3>Plush Rabbit</h3>
+    <p>Price: Rs 1000</p>
+    <label>Qty: <input type="number" id="qty1" value="1" min="1"></label>
+    <button onclick="addToCart(1, 'Plush Rabbit', 1000)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/elep.webp" alt="Stuffed Elephant">
+    <h3>Stuffed Elephant</h3>
+    <p>Price: Rs 1400</p>
+    <label>Qty: <input type="number" id="qty2" value="1" min="1"></label>
+    <button onclick="addToCart(2, 'Stuffed Elephant', 1400)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/panda.jpg" alt="Soft Panda">
+    <h3>Soft Panda</h3>
+    <p>Price: Rs 1300</p>
+    <label>Qty: <input type="number" id="qty3" value="1" min="1"></label>
+    <button onclick="addToCart(3, 'Soft Panda', 1300)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/dog.jpg" alt="Stuffed Dog">
+    <h3>Stuffed Dog</h3>
+    <p>Price: Rs 1250</p>
+    <label>Qty: <input type="number" id="qty4" value="1" min="1"></label>
+    <button onclick="addToCart(4, 'Stuffed Dog', 1250)">Add to Cart</button>
+  </div>
+</div>
+
+<h2>🚗 Toy Cars</h2>
+<div class="products">
+  <div class="item">
+    <img src="Photos/remotecar.webp" alt="Remote Car">
+    <h3>Remote Car</h3>
+    <p>Price: Rs 2500</p>
+    <label>Qty: <input type="number" id="qty5" value="1" min="1"></label>
+    <button onclick="addToCart(5, 'Remote Car', 2500)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/miniracecar.png" alt="Mini Race Car">
+    <h3>Mini Race Car</h3>
+    <p>Price: Rs 1800</p>
+    <label>Qty: <input type="number" id="qty6" value="1" min="1"></label>
+    <button onclick="addToCart(6, 'Mini Race Car', 1800)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/truck.jpg" alt="Truck Toy">
+    <h3>Truck Toy</h3>
+    <p>Price: Rs 2000</p>
+    <label>Qty: <input type="number" id="qty7" value="1" min="1"></label>
+    <button onclick="addToCart(7, 'Truck Toy', 2000)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/formulacar.jpg" alt="Formula Car">
+    <h3>Formula Car</h3>
+    <p>Price: Rs 2200</p>
+    <label>Qty: <input type="number" id="qty8" value="1" min="1"></label>
+    <button onclick="addToCart(8, 'Formula Car', 2200)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/policecartoy.jpg" alt="Police Car">
+    <h3>Police Car</h3>
+    <p>Price: Rs 1900</p>
+    <label>Qty: <input type="number" id="qty9" value="1" min="1"></label>
+    <button onclick="addToCart(9, 'Police Car', 1900)">Add to Cart</button>
+  </div>
+</div>
+
+<h2>🧩 Learning Toys</h2>
+<div class="products">
+  <div class="item">
+    <img src="Photos/lego.jpg" alt="Lego Blocks">
+    <h3>Lego Blocks</h3>
+    <p>Price: Rs 1800</p>
+    <label>Qty: <input type="number" id="qty10" value="1" min="1"></label>
+    <button onclick="addToCart(10, 'Lego Blocks', 1800)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/puzzleset.jpg" alt="Puzzle Set">
+    <h3>Puzzle Set</h3>
+    <p>Price: Rs 1200</p>
+    <label>Qty: <input type="number" id="qty11" value="1" min="1"></label>
+    <button onclick="addToCart(11, 'Puzzle Set', 1200)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/alphabets.jpg" alt="Alphabet Blocks">
+    <h3>Alphabet Blocks</h3>
+    <p>Price: Rs 1500</p>
+    <label>Qty: <input type="number" id="qty12" value="1" min="1"></label>
+    <button onclick="addToCart(12, 'Alphabet Blocks', 1500)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/math.jpg" alt="Math Learning Kit">
+    <h3>Math Learning Kit</h3>
+    <p>Price: Rs 1600</p>
+    <label>Qty: <input type="number" id="qty13" value="1" min="1"></label>
+    <button onclick="addToCart(13, 'Math Learning Kit', 1600)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/brain.webp" alt="Brain Teaser Set">
+    <h3>Brain Teaser Set</h3>
+    <p>Price: Rs 1400</p>
+    <label>Qty: <input type="number" id="qty14" value="1" min="1"></label>
+    <button onclick="addToCart(14, 'Brain Teaser Set', 1400)">Add to Cart</button>
+  </div>
+</div>
+
+<h2>🎨 Creative Toys</h2>
+<div class="products">
+  <div class="item">
+    <img src="Photos/art.jpg" alt="Art Kit">
+    <h3>Art Kit</h3>
+    <p>Price: Rs 1300</p>
+    <label>Qty: <input type="number" id="qty15" value="1" min="1"></label>
+    <button onclick="addToCart(15, 'Art Kit', 1300)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/clay.jpg" alt="Clay Modelling Set">
+    <h3>Clay Modelling Set</h3>
+    <p>Price: Rs 1200</p>
+    <label>Qty: <input type="number" id="qty16" value="1" min="1"></label>
+    <button onclick="addToCart(16, 'Clay Modelling Set', 1200)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/diy.jpg" alt="DIY Craft Kit">
+    <h3>DIY Craft Kit</h3>
+    <p>Price: Rs 1500</p>
+    <label>Qty: <input type="number" id="qty17" value="1" min="1"></label>
+    <button onclick="addToCart(17, 'DIY Craft Kit', 1500)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/paint.webp" alt="Paint Set">
+    <h3>Paint Set</h3>
+    <p>Price: Rs 1400</p>
+    <label>Qty: <input type="number" id="qty18" value="1" min="1"></label>
+    <button onclick="addToCart(18, 'Paint Set', 1400)">Add to Cart</button>
+  </div>
+  <div class="item">
+    <img src="Photos/stickers.jpg" alt="Sticker Book">
+    <h3>Sticker Book</h3>
+    <p>Price: Rs 1000</p>
+    <label>Qty: <input type="number" id="qty19" value="1" min="1"></label>
+    <button onclick="addToCart(19, 'Sticker Book', 1000)">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Cart Section -->
+<div class="cart" id="cart">
+  <h3>Cart Summary</h3>
+  <table id="cart-table">
+    <thead>
+      <tr>
+        <th>Toy</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="4">Cart is empty</td></tr>
+    </tbody>
+  </table>
+
+  <div class="checkout">
+    <label for="payment">Payment Method:</label>
+    <select id="payment">
+      <option value="gpay">G Pay</option>
+      <option value="esewa">eSewa</option>
+      <option value="cod">Cash on Delivery</option>
+    </select>
+
+    <label for="location">Delivery Location:</label>
+    <input type="text" id="location" placeholder="Enter your location">
+
+    <button onclick="checkout()">Place Order</button>
+  </div>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(index, name, price) {
+  const qty = parseInt(document.getElementById('qty'+index).value);
+  const existing = cart.find(item => item.name === name);
+  if(existing){
+    existing.qty += qty;
+  } else {
+    cart.push({name: name, price: price, qty: qty});
+  }
+  updateCart();
+}
+
+function updateCart() {
+  const tbody = document.querySelector('#cart-table tbody');
+  tbody.innerHTML = '';
+  if(cart.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4">Cart is empty</td></tr>`;
+    return;
+  }
+  let total = 0;
+  cart.forEach(item => {
+    const row = document.createElement('tr');
+    const itemTotal = item.price * item.qty;
+    total += itemTotal;
+    row.innerHTML = `<td>${item.name}</td><td>${item.price}</td><td>${item.qty}</td><td>${itemTotal}</td>`;
+    tbody.appendChild(row);
+  });
+  const totalRow = document.createElement('tr');
+  totalRow.innerHTML = `<td colspan="3"><strong>Total</strong></td><td><strong>${total}</strong></td>`;
+  tbody.appendChild(totalRow);
+}
+
+function checkout() {
+  const payment = document.getElementById('payment').value;
+  const location = document.getElementById('location').value;
+  if(cart.length === 0) {
+    alert('Cart is empty!');
+    return;
+  }
+  if(!location){
+    alert('Please enter your delivery location!');
+    return;
+  }
+  let summary = `Order Summary:\n`;
+  cart.forEach(item => {
+    summary += `${item.name} x${item.qty} = Rs ${item.price*item.qty}\n`;
+  });
+  const total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  summary += `Total: Rs ${total}\nPayment: ${payment}\nDelivery: ${location}`;
+  alert(summary + "\n\nThank you for your order!");
+  cart = [];
+  updateCart();
+  document.getElementById('location').value = '';
+}
+</script>
+
+</body>
+</html>

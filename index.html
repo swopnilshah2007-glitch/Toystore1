@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toy Store - Home</title>
+    <style>
+        body {
+            background: #f7f1e3;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background: #d9c9a3;
+            padding: 20px;
+            text-align: center;
+        }
+        nav a {
+            margin: 15px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://cdn.pixabay.com/photo/2017/08/06/22/01/teddy-2594103_1280.jpg');
+            background-size: cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3c2f2f;
+            font-size: 40px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px #ffffff;
+        }
+
+        .hero span {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        /* Features */
+        .features {
+            padding: 40px;
+            text-align: center;
+        }
+        .features h2 {
+            margin-bottom: 20px;
+        }
+        .feature-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .feature {
+            background: white;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            width: 250px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 40px;
+            text-align: center;
+        }
+        .cat-items {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .cat {
+            background: white;
+            width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+
+        /* Customer Reviews */
+        .reviews {
+            padding: 40px;
+            background: #f0e8d9;
+        }
+        .review-box {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .review {
+            background: white;
+            padding: 15px;
+            width: 260px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+
+        /* Footer */
+        footer {
+            background: #d9c9a3;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>TOY WORLD - Kids' Favorite Store</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <span>Discover Fun, Cute & Creative Toys!</span>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+    <h2>Why Choose Toy World?</h2>
+    <div class="feature-boxes">
+        <div class="feature">
+            <h3>✨ Best Quality</h3>
+            <p>Safe and durable toys for all ages.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🚚 Fast Delivery</h3>
+            <p>We deliver across Nepal quickly.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🎁 Huge Variety</h3>
+            <p>Stuffed toys, puzzles, cars & more!</p>
+        </div>
+
+        <div class="feature">
+            <h3>💳 Affordable Prices</h3>
+            <p>Best price guaranteed for every toy.</p>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+    <h2>Shop by Category</h2>
+
+    <div class="cat-items">
+        <div class="cat">
+            <h3>🧸 Soft Toys</h3>
+            <p>Teddy Bears, Plush Animals</p>
+            <a href="products.html">Explore</a>
+        </div>
+
+        <div class="cat">
+            <h3>🚗 Toy Cars</h3>
+            <p>Remote Cars, Miniature Cars</p>
+            <a href="products.html">Explore</a>
+        </div>
+
+        <div class="cat">
+            <h3>🧩 Learning Toys</h3>
+            <p>Puzzles, Blocks, Brain Games</p>
+            <a href="products.html">Explore</a>
+        </div>
+
+        <div class="cat">
+            <h3>🎨 Creative Toys</h3>
+            <p>Art Kits, Clay Sets</p>
+            <a href="products.html">Explore</a>
+        </div>
+    </div>
+</div>
+
+<!-- REVIEW SECTION -->
+<div class="reviews">
+    <h2 style="text-align:center;">What Our Customers Say</h2>
+
+    <div class="review-box">
+        <div class="review">
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"Amazing toy collection! My daughter loves the teddy bear."</p>
+            <b>- Priya, Kathmandu</b>
+        </div>
+
+        <div class="review">
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"Very fast delivery and excellent quality. Highly recommended!"</p>
+            <b>- Suman, Pokhara</b>
+        </div>
+
+        <div class="review">
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"Affordable and safe toys. My son loves the remote car."</p>
+            <b>- Ramesh, Biratnagar</b>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Toy World | All Rights Reserved  
+</footer>
+
+</body>
+</html>

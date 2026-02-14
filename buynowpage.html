@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toy Store - Buy Toys</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f1e3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #d9c9a3;
+      padding: 20px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: black;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      width: 220px;
+      box-shadow: 0 0 10px #ccc;
+      text-align: center;
+      flex: 1 1 220px;
+    }
+    .item img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    .item h3, .item p {
+      margin: 5px 0;
+    }
+    .item input[type=number] {
+      width: 50px;
+      margin-top: 5px;
+    }
+    .cart {
+      background: #fff5e6;
+      padding: 20px;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    .cart h3 {
+      margin-top: 0;
+    }
+    .cart table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cart table th, .cart table td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    .checkout {
+      margin-top: 20px;
+    }
+    .checkout label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    .checkout select, .checkout input[type=text] {
+      padding: 5px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .checkout button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #d9c9a3;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Toy Store - Buy Toys</h1>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#cart">Cart</a>
+  </nav>
+</header>
+
+<h2 id="products">Our Toys</h2>
+<div class="products" id="product-list">
+  <!-- Items will be added via JS -->
+</div>
+
+<div class="cart" id="cart">
+  <h3>Cart Summary</h3>
+  <table id="cart-table">
+    <thead>
+      <tr>
+        <th>Toy</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="4">Cart is empty</td></tr>
+    </tbody>
+  </table>
+
+  <div class="checkout">
+    <label for="payment">Payment Method:</label>
+    <select id="payment">
+      <option value="gpay">G Pay</option>
+      <option value="esewa">eSewa</option>
+      <option value="cod">Cash on Delivery</option>
+    </select>
+
+    <label for="location">Delivery Location:</label>
+    <input type="text" id="location" placeholder="Enter your location">
+
+    <button onclick="checkout()">Place Order</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  {name: "Teddy Bear", price: 1200, img: "C:\\ToyStore/teddy.jpg"},
+  {name: "Plush Rabbit", price: 1000, img: "C:\\ToyStore/rabbit.webp"},
+  {name: "Remote Car", price: 2500, img: "C:\\ToyStore/remotecar.webp"},
+  {name: "Mini Race Car", price: 1800, img: "C:\\ToyStore/miniracecar.png"},
+  {name: "Lego Blocks", price: 1800, img: "C:\\ToyStore/lego.jpg"},
+  {name: "Clay Modelling Set", price: 1200, img: "C:\ToyStore/clay.jpg"},
+  {name: "Paint Set", price: 1400, img: "C:\ToyStore/paint.webp"},
+];
+
+let cart = [];
+
+function showProducts() {
+  const productList = document.getElementById('product-list');
+  products.forEach((prod, index) => {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `
+      <img src="${prod.img}" alt="${prod.name}">
+      <h3>${prod.name}</h3>
+      <p>Price: Rs ${prod.price}</p>
+      <label>Qty: <input type="number" id="qty-${index}" value="1" min="1"></label>
+      <button onclick="addToCart(${index})">Add to Cart</button>
+    `;
+    productList.appendChild(div);
+  });
+}
+
+function addToCart(index) {
+  const qty = parseInt(document.getElementById(`qty-${index}`).value);
+  const prod = products[index];
+  const existing = cart.find(item => item.name === prod.name);
+  if(existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({name: prod.name, price: prod.price, qty: qty});
+  }
+  updateCart();
+}
+
+function updateCart() {
+  const tbody = document.querySelector('#cart-table tbody');
+  tbody.innerHTML = '';
+  if(cart.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4">Cart is empty</td></tr>`;
+    return;
+  }
+  let total = 0;
+  cart.forEach(item => {
+    const row = document.createElement('tr');
+    const itemTotal = item.price * item.qty;
+    total += itemTotal;
+    row.innerHTML = `<td>${item.name}</td><td>${item.price}</td><td>${item.qty}</td><td>${itemTotal}</td>`;
+    tbody.appendChild(row);
+  });
+  const totalRow = document.createElement('tr');
+  totalRow.innerHTML = `<td colspan="3"><strong>Total</strong></td><td><strong>${total}</strong></td>`;
+  tbody.appendChild(totalRow);
+}
+
+function checkout() {
+  const payment = document.getElementById('payment').value;
+  const location = document.getElementById('location').value;
+  if(cart.length === 0) {
+    alert('Cart is empty!');
+    return;
+  }
+  if(!location) {
+    alert('Please enter your delivery location!');
+    return;
+  }
+  let summary = `Order Summary:\n`;
+  cart.forEach(item => {
+    summary += `${item.name} x${item.qty} = Rs ${item.price*item.qty}\n`;
+  });
+  const total = cart.reduce((sum, item) => sum + item.price*item.qty, 0);
+  summary += `Total: Rs ${total}\nPayment Method: ${payment}\nDelivery Location: ${location}`;
+  alert(summary + "\n\nThank you for your order!");
+  // Reset cart
+  cart = [];
+  updateCart();
+  document.getElementById('location').value = '';
+}
+showProducts();
+</script>
+
+</body>
+</html>
